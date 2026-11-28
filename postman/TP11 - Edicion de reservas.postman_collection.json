@@ -1,0 +1,328 @@
+{
+  "info": {
+    "name": "TP 11 - Edicion de reservas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "id",
+      "value": "PEGAR_ID_REAL"
+    }
+  ],
+  "item": [
+    {
+      "name": "API - GET reserva por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservas/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reservas",
+            "{{id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API - PUT completo (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estudiante\": \"Ana Ejemplo\",\n  \"email\": \"ana@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-11-04\",\n  \"turno\": \"Ma\u00f1ana\",\n  \"personas\": 3,\n  \"estado\": \"pendiente\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/reservas/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reservas",
+            "{{id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API - PUT sin estado (400)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estudiante\": \"Ana Ejemplo\",\n  \"email\": \"ana@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-11-04\",\n  \"turno\": \"Ma\u00f1ana\",\n  \"personas\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/reservas/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reservas",
+            "{{id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Web - GET editar (precarga)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reservas/{{id}}/editar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "reservas",
+            "{{id}}",
+            "editar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Web - POST editar invalido personas=0 (400)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "estudiante",
+              "value": "Prueba Invalida",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "ana@example.com",
+              "type": "text"
+            },
+            {
+              "key": "sala",
+              "value": "Sala Norte",
+              "type": "text"
+            },
+            {
+              "key": "fecha",
+              "value": "2026-11-04",
+              "type": "text"
+            },
+            {
+              "key": "turno",
+              "value": "Ma\u00f1ana",
+              "type": "text"
+            },
+            {
+              "key": "personas",
+              "value": "0",
+              "type": "text"
+            },
+            {
+              "key": "estado",
+              "value": "pendiente",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/reservas/{{id}}/editar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "reservas",
+            "{{id}}",
+            "editar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Web - POST editar valido personas=4 confirmada (303)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "estudiante",
+              "value": "Ana Ejemplo",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "ana@example.com",
+              "type": "text"
+            },
+            {
+              "key": "sala",
+              "value": "Sala Norte",
+              "type": "text"
+            },
+            {
+              "key": "fecha",
+              "value": "2026-11-04",
+              "type": "text"
+            },
+            {
+              "key": "turno",
+              "value": "Ma\u00f1ana",
+              "type": "text"
+            },
+            {
+              "key": "personas",
+              "value": "4",
+              "type": "text"
+            },
+            {
+              "key": "estado",
+              "value": "confirmada",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/reservas/{{id}}/editar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "reservas",
+            "{{id}}",
+            "editar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Web - GET editar id mal formado (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reservas/abc/editar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "reservas",
+            "abc",
+            "editar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Web - GET editar id ausente (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/reservas/000000000000000000000000/editar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "reservas",
+            "000000000000000000000000",
+            "editar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Web - POST editar id ausente (404)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "estudiante",
+              "value": "Ana Ejemplo",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "ana@example.com",
+              "type": "text"
+            },
+            {
+              "key": "sala",
+              "value": "Sala Norte",
+              "type": "text"
+            },
+            {
+              "key": "fecha",
+              "value": "2026-11-04",
+              "type": "text"
+            },
+            {
+              "key": "turno",
+              "value": "Ma\u00f1ana",
+              "type": "text"
+            },
+            {
+              "key": "personas",
+              "value": "3",
+              "type": "text"
+            },
+            {
+              "key": "estado",
+              "value": "pendiente",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/reservas/000000000000000000000000/editar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "reservas",
+            "000000000000000000000000",
+            "editar"
+          ]
+        }
+      }
+    }
+  ]
+}
